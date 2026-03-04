@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cu7kcq02y8xjp"]
+
+[ext_resource type="Script" uid="uid://ntki1esn8ybw" path="res://scripts/app.gd" id="1_0wu41"]
+[ext_resource type="Script" uid="uid://dbsxkvi3taguc" path="res://scripts/scene_manager.gd" id="2_1670a"]
+
+[node name="App" type="Node2D" unique_id=1656050182]
+script = ExtResource("1_0wu41")
+
+[node name="SceneManager" type="Node" parent="." unique_id=146254327]
+script = ExtResource("2_1670a")

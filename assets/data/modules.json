@@ -1,0 +1,20 @@
+{
+  "modules": [
+    {
+      "id": "board_book",
+      "name": "Board Book",
+      "icon": "res://assets/modules/board_book/icon.webp",
+      "scene": "res://scenes/board_book/board_book.tscn",
+      "data": "res://assets/modules/board_book/content.json",
+      "enabled": true
+    },
+    {
+      "id": "future_game",
+      "name": "Coming Soon",
+      "icon": "",
+      "scene": "",
+      "data": "",
+      "enabled": false
+    }
+  ]
+}
