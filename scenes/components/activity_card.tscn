@@ -2,13 +2,34 @@
 
 [ext_resource type="Script" uid="uid://b13fgal7naucs" path="res://scripts/components/activity_card.gd" id="1_dvv6m"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_activity"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0, 0, 0, 0.12)
+shadow_size = 16
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_activity_clip"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
 [node name="ActivityCard" type="TextureButton" unique_id=436021517]
 custom_minimum_size = Vector2(310, 310)
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_dvv6m")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=578943212]
+[node name="ShadowFrame" type="PanelContainer" parent="." unique_id=578943212]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,15 +37,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.67330384, 0.24014634, 0, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_activity")
 
-[node name="CardIcon" type="TextureRect" parent="." unique_id=1660192752]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ClippingFrame" type="PanelContainer" parent="ShadowFrame" unique_id=876543210]
+clip_children = 2
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_activity_clip")
+
+[node name="CardIcon" type="TextureRect" parent="ShadowFrame/ClippingFrame" unique_id=1660192752]
+layout_mode = 2
 mouse_filter = 2
 expand_mode = 3
 stretch_mode = 5
@@ -39,6 +61,11 @@ offset_top = -11.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_shadow_color = Color(0.2784314, 0.2784314, 0.2784314, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1

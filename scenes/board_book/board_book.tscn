@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfnh67aqwhvv4"]
 
 [ext_resource type="Script" uid="uid://bu44y3vi6dqcl" path="res://scripts/board_book/board_book.gd" id="1_hcql2"]
+[ext_resource type="Texture2D" uid="uid://cvosacawwbxo3" path="res://assets/images/background_boardbook.png" id="2_hcql2"]
 
 [node name="BoardBook" type="Control" unique_id=477151454]
 layout_mode = 3
@@ -11,24 +12,38 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hcql2")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1334312757]
+[node name="AppBackground" type="TextureRect" parent="." unique_id=22231309]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_hcql2")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="CategoryPage" type="GridContainer" parent="CenterContainer" unique_id=1089483815]
-layout_mode = 2
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 16
-columns = 2
+[node name="CategoryContainer" type="Control" parent="." unique_id=1839726750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+
+[node name="PageIndicator" type="HBoxContainer" parent="." unique_id=947484582]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_bottom = -20.0
+mouse_filter = 2
+alignment = 1
 
 [node name="BackButton" type="Button" parent="." unique_id=1668455471]
 modulate = Color(1, 1, 1, 0)
-custom_minimum_size = Vector2(60, 60)
-layout_mode = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
 offset_right = 60.0
 offset_bottom = 60.0
 flat = true

@@ -1,8 +1,8 @@
 {
     "categories": [
         {
-            "id": "farm_animals",
-            "name": "Farm Animals",
+            "id": "farm_animals_1",
+            "name": "Farm Animals 1",
             "items": [
                 {
                     "id": "dog",
@@ -17,7 +17,13 @@
                     "image": "res://assets/modules/board_book/images/cat.webp",
                     "voice": "res://assets/modules/board_book/audio/voice/cat.mp3",
                     "sound": "res://assets/modules/board_book/audio/sounds/cat.mp3"
-                },
+                }
+            ]
+        },
+        {
+            "id": "farm_animals_2",
+            "name": "Farm Animals 2",
+            "items": [
                 {
                     "id": "cow",
                     "label": "Cow",
@@ -35,8 +41,8 @@
             ]
         },
         {
-            "id": "wild_animals",
-            "name": "Wild Animals",
+            "id": "wild_animals_1",
+            "name": "Wild Animals 1",
             "items": [
                 {
                     "id": "lion",
@@ -51,7 +57,13 @@
                     "image": "res://assets/modules/board_book/images/elephant.webp",
                     "voice": "res://assets/modules/board_book/audio/voice/elephant.mp3",
                     "sound": "res://assets/modules/board_book/audio/sounds/elephant.mp3"
-                },
+                }
+            ]
+        },
+        {
+            "id": "wild_animals_2",
+            "name": "Wild Animals 2",
+            "items": [
                 {
                     "id": "bird",
                     "label": "Bird",
@@ -69,8 +81,8 @@
             ]
         },
         {
-            "id": "vehicles",
-            "name": "Vehicles",
+            "id": "vehicles_1",
+            "name": "Vehicles 1",
             "items": [
                 {
                     "id": "car",
@@ -85,7 +97,13 @@
                     "image": "res://assets/modules/board_book/images/bus.webp",
                     "voice": "res://assets/modules/board_book/audio/voice/bus.mp3",
                     "sound": "res://assets/modules/board_book/audio/sounds/bus.mp3"
-                },
+                }
+            ]
+        },
+        {
+            "id": "vehicles_2",
+            "name": "Vehicles 2",
+            "items": [
                 {
                     "id": "train",
                     "label": "Train",
@@ -103,8 +121,8 @@
             ]
         },
         {
-            "id": "everyday_objects",
-            "name": "Everyday Objects",
+            "id": "everyday_objects_1",
+            "name": "Everyday Objects 1",
             "items": [
                 {
                     "id": "ball",
@@ -119,7 +137,13 @@
                     "image": "res://assets/modules/board_book/images/spoon.webp",
                     "voice": "res://assets/modules/board_book/audio/voice/spoon.mp3",
                     "sound": "res://assets/modules/board_book/audio/sounds/spoon.mp3"
-                },
+                }
+            ]
+        },
+        {
+            "id": "everyday_objects_2",
+            "name": "Everyday Objects 2",
+            "items": [
                 {
                     "id": "shoe",
                     "label": "Shoe",
@@ -137,8 +161,8 @@
             ]
         },
         {
-            "id": "nature",
-            "name": "Nature",
+            "id": "nature_1",
+            "name": "Nature 1",
             "items": [
                 {
                     "id": "apple",
@@ -153,7 +177,13 @@
                     "image": "res://assets/modules/board_book/images/banana.webp",
                     "voice": "res://assets/modules/board_book/audio/voice/banana.mp3",
                     "sound": "res://assets/modules/board_book/audio/sounds/banana.mp3"
-                },
+                }
+            ]
+        },
+        {
+            "id": "nature_2",
+            "name": "Nature 2",
+            "items": [
                 {
                     "id": "flower",
                     "label": "Flower",

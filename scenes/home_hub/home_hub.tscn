@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfwu26joqsnh8"]
 
 [ext_resource type="Script" uid="uid://bt5gbaykrstlg" path="res://scripts/home_hub/home_hub.gd" id="1_hhbm1"]
+[ext_resource type="Texture2D" uid="uid://bwmgcsjhwa3r1" path="res://assets/images/home_hub_bg.png" id="2_nsk0g"]
 
 [node name="HomeHub" type="Control" unique_id=1396763428]
 layout_mode = 3
@@ -11,6 +12,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hhbm1")
 
+[node name="AppBackground" type="TextureRect" parent="." unique_id=563961673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_nsk0g")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1814288564]
 layout_mode = 1
 anchors_preset = 15
@@ -18,19 +30,41 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 40
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1082341295]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1210090167]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.247059, 0.247059, 0.333333, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.117647)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 5
+theme_override_font_sizes/font_size = 72
 text = "True Touch"
 horizontal_alignment = 1
 
+[node name="Subtitle" type="Label" parent="MarginContainer/VBoxContainer" unique_id=20240306]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.435294, 0.435294, 0.533333, 1)
+theme_override_font_sizes/font_size = 28
+text = "Safe Learning Playroom"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
 [node name="ActivityGrid" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=888291463]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
 columns = 2
+

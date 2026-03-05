@@ -2,9 +2,97 @@
 
 [ext_resource type="Script" uid="uid://ntki1esn8ybw" path="res://scripts/app.gd" id="1_0wu41"]
 [ext_resource type="Script" uid="uid://dbsxkvi3taguc" path="res://scripts/scene_manager.gd" id="2_1670a"]
+[ext_resource type="AudioStream" uid="uid://ddw3b12sogmfr" path="res://assets/audio/piano_background.mp3" id="3_dmsei"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gate"]
+bg_color = Color(1, 1, 1, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.25, 0.35, 0.2)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0, 0, 0, 0.05)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
 
 [node name="App" type="Node2D" unique_id=1656050182]
 script = ExtResource("1_0wu41")
 
 [node name="SceneManager" type="Node" parent="." unique_id=146254327]
 script = ExtResource("2_1670a")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=202403064]
+layer = 50
+
+[node name="ParentalGateTrigger" type="Control" parent="UILayer" unique_id=186438526]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -80.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+
+[node name="Background" type="Panel" parent="UILayer/ParentalGateTrigger" unique_id=202403065]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gate")
+
+[node name="ProgressMarker" type="ColorRect" parent="UILayer/ParentalGateTrigger" unique_id=345985059]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.5, 1, 0.25)
+
+[node name="HBox" type="HBoxContainer" parent="UILayer/ParentalGateTrigger" unique_id=593299330]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="GateLabel" type="Label" parent="UILayer/ParentalGateTrigger/HBox" unique_id=202403063]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.15, 0.25, 1)
+theme_override_font_sizes/font_size = 24
+text = "Parent Corner"
+horizontal_alignment = 1
+
+[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=921172299]
+layer = 100
+
+[node name="FadeRect" type="ColorRect" parent="FadeLayer" unique_id=2012964470]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.945098, 0.843137, 0.752941, 0)
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=954860746]
+stream = ExtResource("3_dmsei")
+bus = &"bg_music"
+parameters/looping = true

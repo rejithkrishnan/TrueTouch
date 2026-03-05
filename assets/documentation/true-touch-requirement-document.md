@@ -86,24 +86,29 @@
 
 * **Main Play Screen (The Grid):**
   * Displays items in a large, easily tappable format.
-  * A 2x2 layout (4 items) is optimal for the current motor skill level, avoiding cognitive overload.
+  * Cards are displayed in a **single-column layout** (1 card per row), each card 660×660px (square), filling the full screen width. This gives toddlers large, easy-to-tap surfaces.
+  * Each category page is **vertically scrollable** — all 4 items are accessible by scrolling down. This keeps each card big without reducing the number of items per category.
+  * Each card displays a **name label** (animal/item name) at the bottom of the image in large, clear text.
 * **Swipe Navigation (Category Switching):**
-  * Hidden swiping mechanism (left/right) to flip "pages" or categories (e.g., swipe from Animals to Fruits).
-  * **Swipe Threshold:** A swipe must cover at least ~20% of the screen width to trigger a page change. Shorter drags snap back to the current page, preventing accidental navigation from sloppy taps.
-  * **First/Last Page Behavior:** No wrapping (the last page does not loop back to the first). Instead, swiping past the edge triggers a gentle **elastic bounce** — the grid shifts slightly in the swipe direction and springs back. This mimics a real board book where you can't flip past the last page.
-  * **Page Indicator Dots:** Small, soft, low-opacity dots displayed at the bottom of the screen. The active category dot is slightly larger or brighter. These are **non-interactive** (tapping them does nothing) and exist purely for parental awareness that more content is available.
-* **Back to Home Hub:** A hidden mechanism (same pattern as the Parental Gate or a subtle corner icon) to return to the Home Hub.
+  * Hidden swiping mechanism (left/right) to flip "pages" or categories.
+  * **Direction Locking:** The first 10 pixels of a drag determine whether the gesture is horizontal (category swipe) or vertical (card scroll). This prevents accidental category changes when scrolling.
+  * **Swipe Threshold:** A swipe must cover at least ~20% of the screen width to trigger a page change. Shorter drags snap back.
+  * **First/Last Page Behavior:** No wrapping. Swiping past the edge triggers elastic resistance (30% movement factor) and springs back.
+  * **Page Indicator Dots:** Small, non-interactive dots at bottom. Active dot is full opacity; inactive are 30% opacity.
+* **Back to Home Hub:** A subtle corner button (top-left). The `CategoryContainer` uses `mouse_filter = PASS` so the button remains tappable.
 
 
 ### 4.3 Interaction & Sensory Sequencing (Board Book)
 
-When a card is tapped, the app must execute a specific sequence to reinforce learning:
+When a card is tapped, the app executes a sequence to reinforce learning:
 
-1. **Visual "Pop":** The tapped card scales up to 110% size and back to 100% within 0.2 seconds (`AnimationPlayer` or `Tween`).
+1. **Visual "Pop":** The tapped card scales up to 110% and back to 100% within 0.3 seconds (Tween).
 2. **Haptic Feedback:** The device triggers a light, 50-millisecond vibration.
-3. **Vocal Identification:** A clear, gentle human voice says the name of the item (e.g., "Elephant").
-4. **Visual Reward:** A quick, colorful burst of particles (`CPUParticles2D`) emits from the center of the card.
-5. **Authentic Audio:** Following a 0.5-second pause after the voice, the real-world sound effect plays (e.g., the elephant trumpeting).
+3. **Vocal Identification:** A clear, gentle human voice says the name of the item (e.g., "Elephant"). *(Milestone 8 — pending audio assets)*
+4. **Visual Reward:** A colorful burst of particles (`CPUParticles2D`) emits **from the exact point the toddler tapped** — not from the card center. Particles emit **continuously while the finger is held down** and stop when the finger is released.
+5. **Authentic Audio:** Following a 0.5-second pause after the voice, the real-world sound effect plays. Sound won't restart if it's already playing.
+
+**Reactive taps:** There is no debounce. Every tap immediately triggers the pop, haptic, and particles. The sound guard (`if not sound_player.playing`) prevents audio from overlapping itself without blocking other feedback.
 
 ### 4.4 Content Categorization
 
@@ -185,13 +190,16 @@ Opened via the Parental Gate (3-second long-press). Presented as a full-screen o
 
 ### 5.2 Input Management (Toddler-Proofing)
 
-* **Touch Emulation:** Godot must be set to "Emulate Mouse From Touch" and configured to accept only the *first* touch index. This prevents the app from freezing if a child rests their palm on the edge of the screen while tapping with a finger.
-* **Input Debouncing:** Once a card is tapped, it must ignore subsequent taps for at least 1.5 seconds to allow the audio sequence to finish playing without overlapping or stuttering.
+* **Touch Emulation:** Godot must be set to "Emulate Mouse From Touch" (for PC testing). On Android, real `InputEventScreenTouch` and `InputEventScreenDrag` events are used.
+* **Direction Locking (Board Book):** When a drag begins, the first 10px determine the gesture direction. Horizontal locks to page swiping; vertical locks to card scrolling. This prevents conflicts between the two axes.
+* **Input Reactivity:** Cards respond to every tap immediately — no debounce. Every tap triggers the visual pop and haptic. The sound guard (`if not sound_player.playing`) prevents audio from overlapping without blocking visual feedback.
+* **`mouse_filter` management:**
+  * `CategoryContainer`: `MOUSE_FILTER_PASS` — allows BackButton to receive input
+  * `Card`: `MOUSE_FILTER_PASS` — allows ScrollContainer to receive vertical scroll events when drag starts on a card image
 * **Haptic Feedback (Technical Note):**
-  * Godot 4.x provides `Input.vibrate_handheld(duration_ms)` which triggers a basic vibration on Android. This is sufficient for our 50ms tap feedback.
-  * For finer haptic control in the future (e.g., different vibration patterns), a custom Android plugin using the `android.os.Vibrator` API via GDExtension would be needed.
-  * Haptic feedback should be **toggleable** via the Parent Menu settings.
-  * On devices that don't support vibration, the app must gracefully skip this step without errors.
+  * `Input.vibrate_handheld(50)` triggers 50ms vibration on Android.
+  * Should be **toggleable** via the Parent Menu settings.
+  * On devices that don't support vibration, the app gracefully skips this step.
 
 ### 5.3 Asset Pipeline & Storage
 
@@ -345,23 +353,23 @@ App (Node2D)                           — Root: global state, data loading
 
 ```
 BoardBook (Control)
-├── CategoryContainer (Control)        — Handles swipe between categories
-│   ├── CategoryPage (GridContainer)   — 2x2 grid, one per category
-│   │   ├── Card.tscn (instance)       — Reusable tappable card
-│   │   ├── Card.tscn (instance)
-│   │   ├── Card.tscn (instance)
-│   │   └── Card.tscn (instance)
+├── CategoryContainer (Control)        ← MOUSE_FILTER_PASS; slides horizontally for page swipe
+│   ├── CategoryPage_N (ScrollContainer) ← one per category; vertical scroll only
+│   │   └── Margin (MarginContainer)  ← 30px L/R padding, 60px top
+│   │       └── Grid (GridContainer) ← 1 column; Card instances added at runtime from JSON
 │   └── ...more CategoryPages
-└── PageIndicator (HBoxContainer)      — Subtle category dots
+└── PageIndicator (HBoxContainer)      ← subtle category dots at bottom
 ```
 
 **Reusable Card Scene (`Card.tscn`):**
 
 ```
-Card (TextureButton)
-├── CardImage (TextureRect)
-├── Particles (CPUParticles2D)
-└── SoundPlayer (AudioStreamPlayer)
+Card (TextureButton)                   ← MOUSE_FILTER_PASS; 660×660 in Board Book context
+├── ColorRect                          ← card background
+├── CardImage (TextureRect)            ← real photo, full rect, keep-aspect-covered
+├── CardLabel (Label)                  ← item name; 52px; white; dark outline; bottom anchor
+├── RewardParticles (CPUParticles2D)   ← continuous; z_as_relative=false; z_index=100
+└── SoundPlayer (AudioStreamPlayer)    ← per-card real-world sound
 ```
 
 **Key architectural rules:**
@@ -381,6 +389,17 @@ Card (TextureButton)
 * **No Text Dependencies:** The toddler cannot read. All navigation and interaction must be image/icon-based. Text labels (e.g., "Lion") are for the parent's benefit and spoken via audio.
 
 ## 6. Future Roadmap
+
+### Phase 1.5 — Aesthetic & Engagement Polish
+
+Before moving on to entirely new game modules, the app needs a pass to enhance the visual and auditory experience, making it feel less like a prototype and more like a premium toddler application.
+
+* **🎵 Soothing Background Music:** Add a gentle, looping ambient track to both the Home Hub and Board Book modules. It should be calming and unobtrusive, and respect a new "Music" toggle in the Parent Menu.
+* **🌄 Aesthetic Backgrounds:** Replace the plain grey backgrounds with warm, appealing, Toddler-friendly imagery (e.g., soft pastel abstract shapes, a sunny sky, or a cozy nursery wall).
+* **✨ Engaging Home Hub:** Make the Home Hub feel "alive" while waiting for input. This includes idle animations for the activity cards (like a soft, slow breathing/scaling effect) or subtle, slow-moving background elements (such as floating dust motes or bubbles).
+* **🎭 Alive Images (Ken Burns Effect):** Make the images in both the Home Hub and Board Book feel "alive." Instead of static images, apply a subtle, continuous, slow random movement (pan and zoom) within their boundary/frame to keep toddlers visually engaged.
+* **🖼️ Soft Edges & Shadows:** Apply rounded corners and soft drop shadows to all interactive images and UI elements. The cards should look like tangible, high-quality physical objects.
+* **📖 Book-Like Framing:** Rather than presenting standalone images in the Board Book, frame them within a UI element that mimics a physical board book, a polaroid, or a sturdy wooden frame to enhance the tactile feel.
 
 ### Phase 2 — New Game Modules & Platform Enhancements
 

@@ -13,7 +13,14 @@ config_version=5
 config/name="TrueTouch"
 run/main_scene="uid://cu7kcq02y8xjp"
 config/features=PackedStringArray("4.6", "Mobile")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.94509804, 0.84313726, 0.7529412, 1)
+boot_splash/stretch_mode=4
+boot_splash/image="uid://cl1o4otxxuxjk"
+config/icon="uid://yg0gnvx08wia"
+
+[audio]
+
+buses/default_bus_layout="uid://dmbj0ddyu5f1"
 
 [display]
 
@@ -23,6 +30,14 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -31,4 +46,5 @@ window/handheld/orientation=1
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.5211363, 0.52114236, 0.5211393, 1)

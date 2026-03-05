@@ -2,6 +2,27 @@
 
 [ext_resource type="Script" uid="uid://dndghwhyos3l3" path="res://scripts/components/card.gd" id="1_xk85y"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xk85y"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0, 0, 0, 0.12)
+shadow_size = 20
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clipping"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
 [sub_resource type="Gradient" id="Gradient_xk85y"]
 offsets = PackedFloat32Array(0, 0.2, 0.4, 0.5, 0.6, 0.8, 1)
 colors = PackedColorArray(1, 0.23137255, 0.23137255, 1, 1, 0.54901963, 0, 1, 1, 0.8392157, 0.039215688, 1, 0.5411765, 1, 0, 1, 0, 0.83137256, 1, 0.80784315, 0.22745098, 0.5254902, 1, 0.56078434, 1, 0.1764706, 0.6862745, 0)
@@ -13,7 +34,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_xk85y")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=358375151]
+[node name="ShadowFrame" type="PanelContainer" parent="." unique_id=358375151]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,38 +42,54 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xk85y")
 
-[node name="CardImage" type="TextureRect" parent="." unique_id=507171265]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ClippingFrame" type="PanelContainer" parent="ShadowFrame" unique_id=987654321]
+clip_children = 2
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_clipping")
+
+[node name="CardImage" type="TextureRect" parent="ShadowFrame/ClippingFrame" unique_id=507171265]
+layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="CardLabel" type="Label" parent="ShadowFrame" unique_id=422285292]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.25)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.3)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 52
+text = "Animal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="RewardParticles" type="CPUParticles2D" parent="." unique_id=1935067394]
 position = Vector2(155, 155)
 emitting = false
-amount = 50
-one_shot = true
+amount = 200
+lifetime = 2.0
 explosiveness = 0.9
-randomness = 0.8
+randomness = 0.5
 lifetime_randomness = 0.5
 emission_shape = 1
-emission_sphere_radius = 80.87
+emission_sphere_radius = 120.0
 direction = Vector2(0, 1)
 spread = 180.0
 gravity = Vector2(0, 300)
-initial_velocity_min = 100.0
-initial_velocity_max = 300.0
+initial_velocity_min = 150.0
+initial_velocity_max = 400.0
 linear_accel_max = 10.0
 radial_accel_max = 1.0
 angle_max = 90.0
-scale_amount_min = 4.0
-scale_amount_max = 8.0
+scale_amount_min = 8.0
+scale_amount_max = 14.0
 color_ramp = SubResource("Gradient_xk85y")
 
 [node name="SoundPlayer" type="AudioStreamPlayer" parent="." unique_id=2046038800]
