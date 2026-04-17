@@ -25,7 +25,8 @@ func _ready() -> void:
 	# Disable the default Android back gesture quitting the app entirely
 	get_tree().set_quit_on_go_back(false)
 
-	scene_manager.switch_to("res://scenes/splash/splash.tscn")
+	# scene_manager.switch_to("res://scenes/splash/splash.tscn")
+	scene_manager.switch_to("res://scenes/home_hub/home_hub.tscn")
 	gate_trigger.gui_input.connect(_on_gate_gui_input)
 	progress_marker.visible = false
 

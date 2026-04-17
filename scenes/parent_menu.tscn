@@ -2,73 +2,92 @@
 
 [ext_resource type="Script" uid="uid://bq22n7q8wwbjx" path="res://scripts/parent_menu.gd" id="1_iyrja"]
 
+[sub_resource type="Gradient" id="Gradient_iyrja"]
+offsets = PackedFloat32Array(0, 0.5555556, 1)
+colors = PackedColorArray(1, 0.6039216, 0.4627451, 1, 1, 0.7607843, 0.53333336, 1, 1, 0.94509804, 0.7882353, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 9
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_464cq"]
+gradient = SubResource("Gradient_iyrja")
+fill = 1
+fill_from = Vector2(0.16666667, 0.33333334)
+fill_to = Vector2(1, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgm4p"]
+bg_color = Color(1, 0.94509804, 0.7882353, 0.654902)
+
 [node name="ParentMenu" type="CanvasLayer" unique_id=1213359414]
 script = ExtResource("1_iyrja")
 
-[node name="BackgroundDim" type="ColorRect" parent="." unique_id=1106323075]
+[node name="BackgroundDim" type="TextureRect" parent="." unique_id=340748048]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.6)
+texture = SubResource("GradientTexture2D_464cq")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2054162333]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=2064844566]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2064844566]
 custom_minimum_size = Vector2(500, 600)
-layout_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hgm4p")
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1953417363]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1953417363]
 layout_mode = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=385642804]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=385642804]
 layout_mode = 2
 theme_override_constants/separation = 30
-alignment = 1
 
-[node name="@Label@68057" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2030120736]
+[node name="@Label@68057" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2030120736]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "PARENT SETTINGS"
 horizontal_alignment = 1
 
-[node name="SoundToggle" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1795302502]
+[node name="SoundToggle" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1795302502]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Sound: ON"
 
-[node name="MusicToggle" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=973139936]
+[node name="MusicToggle" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=973139936]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 60)
 layout_mode = 2
 text = "Music: ON"
 
-[node name="VibrationToggle" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1495136277]
+[node name="VibrationToggle" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1495136277]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Vibration: ON"
 
-[node name="@HSeparator@68058" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=266304359]
+[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=131796021]
 layout_mode = 2
+size_flags_vertical = 3
 
-[node name="AboutLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1932406351]
+[node name="AboutLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1932406351]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.00011382803, 0.00011382803, 0.00011382803, 1)
 text = "TrueTouch v1.0.0
 Created with Godot 4"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ExitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=742380098]
+[node name="ExitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=742380098]
 unique_name_in_owner = true
 layout_mode = 2
 text = "EXIT APP"
 
-[node name="CloseButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=34404727]
+[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=34404727]
 unique_name_in_owner = true
 layout_mode = 2
 text = "CLOSE"

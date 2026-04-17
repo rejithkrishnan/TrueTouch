@@ -1,0 +1,2 @@
+### Speaker generation 
+generate an image of 512x512 size of A simple, cute, 3D icon of a round audio speaker or megaphone, emitting soft sound waves. Designed for a toddler app. Style: soft matte clay texture, rounded edges, completely smooth with no sharp corners. Warm pastel colors (peach, soft yellow, light aqua). Soft, diffused studio lighting with gentle, glowing drop shadows. Clean, minimalist nursery aesthetic, highly polished, solid white background.

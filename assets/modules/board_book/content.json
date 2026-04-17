@@ -15,6 +15,7 @@
                     "id": "cat",
                     "label": "Cat",
                     "image": "res://assets/modules/board_book/images/cat.webp",
+                    "video": "res://assets/modules/board_book/images/cat.ogv",
                     "voice": "res://assets/modules/board_book/audio/voice/cat.mp3",
                     "sound": "res://assets/modules/board_book/audio/sounds/cat.mp3"
                 }

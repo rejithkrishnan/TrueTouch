@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dx576r6gdv4ny"]
+
+[ext_resource type="Script" uid="uid://dtsyemyts7dji" path="res://scripts/board_book/board_book_settings.gd" id="1_bbst"]
+
+[sub_resource type="Gradient" id="Gradient_bbst"]
+offsets = PackedFloat32Array(0, 0.5555556, 1)
+colors = PackedColorArray(1, 0.6039216, 0.4627451, 1, 1, 0.7607843, 0.53333336, 1, 1, 0.94509804, 0.7882353, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bbst"]
+gradient = SubResource("Gradient_bbst")
+fill = 1
+fill_from = Vector2(0.16666667, 0.33333334)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bbst"]
+bg_color = Color(1, 0.94509804, 0.7882353, 0.654902)
+
+[node name="BoardBookSettings" type="CanvasLayer" unique_id=820735678]
+script = ExtResource("1_bbst")
+
+[node name="BackgroundDim" type="TextureRect" parent="." unique_id=493859398]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = SubResource("GradientTexture2D_bbst")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1338182028]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bbst")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=649139165]
+layout_mode = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=833086224]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=369868236]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "BOARD BOOK SETTINGS"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=741654157]
+layout_mode = 2
+
+[node name="InstructionLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=738909766]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Select active categories:"
+horizontal_alignment = 1
+
+[node name="CategoriesContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=256196426]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=648148938]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=533918307]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "CLOSE"

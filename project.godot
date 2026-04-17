@@ -22,6 +22,10 @@ config/icon="uid://yg0gnvx08wia"
 
 buses/default_bus_layout="uid://dmbj0ddyu5f1"
 
+[debug]
+
+file_logging/enable_file_logging=true
+
 [display]
 
 window/size/viewport_width=720

@@ -13,15 +13,15 @@ shadow_size = 16
 shadow_offset = Vector2(0, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_activity_clip"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
 bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
 
 [node name="ActivityCard" type="TextureButton" unique_id=436021517]
 custom_minimum_size = Vector2(310, 310)
@@ -52,6 +52,7 @@ expand_mode = 3
 stretch_mode = 5
 
 [node name="CardLabel" type="Label" parent="." unique_id=186189065]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.8

@@ -30,10 +30,28 @@ func _ready() -> void:
 		FileAccess.READ,
 	)
 	var content = JSON.parse_string(content_file.get_as_text())
-	var categories = content["categories"]
+	var all_categories = content["categories"]
+	var categories = []
+
+	# Load Settings to filter categories
+	var config = ConfigFile.new()
+	var err = config.load("user://board_book_settings.cfg")
+
+	for category in all_categories:
+		var category_id = category["id"]
+		var is_enabled = true # Default to true if no settings exist
+
+		if err == OK and config.has_section_key("categories", category_id):
+			is_enabled = config.get_value("categories", category_id)
+
+		if is_enabled:
+			categories.append(category)
 
 	randomize()
-	categories.shuffle() # Shuffle the order of categories (pages)
+	if categories.size() > 0:
+		categories.shuffle() # Shuffle the order of categories (pages)
+	else:
+		print("Warning: No categories enabled for Board Book!")
 
 	_total_pages = categories.size()
 	var card_scene = preload("res://scenes/components/card.tscn")

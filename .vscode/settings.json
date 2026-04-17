@@ -1,0 +1,8 @@
+{
+    "explorer.autoRevealExclude": {
+        "**/*.import": true
+    },
+    "files.exclude": {
+        "**/*.import": true
+    }
+}

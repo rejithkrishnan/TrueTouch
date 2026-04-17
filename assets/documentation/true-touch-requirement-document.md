@@ -161,6 +161,20 @@ Opened via the Parental Gate (3-second long-press). Presented as a full-screen o
 
 > *Future additions:* "Reset Progress" (for AI features), language selection, parent voice recording (Phase 2).
 
+### 4.7 Sound Match (Game Module 2)
+
+* **Core Concept:** An interactive listening game. The app plays a real-world sound (e.g., a dog barking), and the toddler must tap the corresponding image from a selection of 2-3 cards.
+* **Visual Aesthetic (Phase 1 Inheritance):** 
+  * Reuses the soft pastel drifting background.
+  * Cards use the same `PanelContainer` styling: 24px rounded corners, soft drop shadows, and dynamic random text colors.
+  * Images within the cards must feature the "Alive" Ken Burns drifting effect.
+* **Layout:**
+  * Top-center: A large, pulsing "Speaker" button to replay the target sound.
+  * Bottom/Center: An evenly spaced horizontal or grid layout of 2-3 `MatchCard` instances.
+* **Interaction & Toddler Psychology:**
+  * **Success:** Tapping the correct card triggers the classic reward: 110% scale pop, rainbow particle burst from the finger, and the voice speaking the item's name. After a 1-second delay, the next puzzle loads smoothly.
+  * **Failure (Error-Free Exploration):** There are **no negative fail states** (no red X's, no harsh buzzers). Tapping the wrong card simply triggers a gentle horizontal "wiggle" (elastic Tween) and a soft, non-threatening sound (like a wooden block tap). This encourages the toddler to keep exploring without feeling punished.
+
 ## 5. Non-Functional & Technical Requirements
 
 ### 5.1 Tech Stack & Engine Configuration

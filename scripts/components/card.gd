@@ -2,12 +2,14 @@ extends TextureButton
 
 @onready var main_frame = $ShadowFrame
 @onready var card_image = $ShadowFrame/ClippingFrame/CardImage
+@onready var card_video = $ShadowFrame/ClippingFrame/CardVideo
 @onready var reward_particles = $RewardParticles
 @onready var sound_player = $SoundPlayer
 @onready var card_label = $ShadowFrame/CardLabel
 
 var _voice_path: String = ""
 var _sound_path: String = ""
+var _video_path: String = ""
 var _label: String = ""
 var _touch_start_position: Vector2 = Vector2.ZERO
 
@@ -50,6 +52,11 @@ func _on_card_pressed() -> void:
 	if App.is_vibration_enabled:
 		Input.vibrate_handheld(50)
 
+	if ResourceLoader.exists(_video_path):
+		card_image.hide()
+		card_video.show()
+		card_video.play()
+
 	if App.is_sound_enabled and not sound_player.playing:
 		if ResourceLoader.exists(_voice_path):
 			sound_player.stream = load(_voice_path)
@@ -66,12 +73,19 @@ func _on_card_pressed() -> void:
 			sound_player.play()
 			await sound_player.finished
 
+	if ResourceLoader.exists(_video_path):
+		if card_video.is_playing():
+			await card_video.finished
+		card_video.hide()
+		card_image.show()
+
 	_is_any_playing = false
 
 
 func setup(item: Dictionary) -> void:
 	_voice_path = item["voice"]
 	_sound_path = item["sound"]
+	_video_path = item.get("video", "")
 	_label = item["label"]
 	card_label.text = item["label"]
 
@@ -89,6 +103,10 @@ func setup(item: Dictionary) -> void:
 	if ResourceLoader.exists(item["image"]):
 		card_image.texture = load(item["image"])
 		_start_alive_animation()
+
+	if ResourceLoader.exists(_video_path):
+		card_video.stream = load(_video_path)
+		card_video.hide()
 
 
 func _start_alive_animation() -> void:

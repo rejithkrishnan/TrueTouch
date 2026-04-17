@@ -9,6 +9,14 @@
       "enabled": true
     },
     {
+      "id": "sound_match",
+      "name": "Sound Match",
+      "icon": "res://assets/modules/sound_match/icon.webp",
+      "scene": "res://scenes/sound_match/sound_match.tscn",
+      "data": "res://assets/modules/sound_match/content.json",
+      "enabled": true
+    },
+    {
       "id": "future_game",
       "name": "Coming Soon",
       "icon": "",

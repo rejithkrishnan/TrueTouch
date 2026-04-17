@@ -56,6 +56,13 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="CardVideo" type="VideoStreamPlayer" parent="ShadowFrame/ClippingFrame" unique_id=193423458]
+custom_minimum_size = Vector2(550, 310)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand = true
+
 [node name="CardLabel" type="Label" parent="ShadowFrame" unique_id=422285292]
 layout_mode = 2
 size_flags_vertical = 8
